@@ -1,10 +1,15 @@
 package com.example.schedule.controller;
 
 import org.springframework.web.bind.annotation.RestController;
+
+import com.example.schedule.dtos.schedule.ScheduleGetDto;
+import com.example.schedule.dtos.schedule.ScheduleRegisterDto;
+import com.example.schedule.services.ScheduleService;
+
+import java.util.List;
+
 import org.springframework.web.bind.annotation.GetMapping;
 //import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,24 +19,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RestController
 @RequestMapping("v1/api/schedules/")
 public class ScheduleController {
+    private ScheduleService service;
     
-    @GetMapping
-    public String getSchedules(@RequestParam(required = false) String param) 
+    public ScheduleController(ScheduleService service)
     {
-        return "Hello";
+        this.service = service;
     }
 
-    @GetMapping("/{id}")
-    public String getSchedulesById(
-        @PathVariable(required = true) String id,
-        @RequestParam(required = false) String param) 
+    @GetMapping
+    public List<ScheduleGetDto> getSchedules() 
     {
-        return "Hello";
+        return this.service.showAll();
     }
-    
+
     @PostMapping
-    public String createSchedule(@RequestBody String entity) {
-        return entity;
+    public String createSchedule(@RequestBody ScheduleRegisterDto body) {
+        return this.service.create(body);
     }
 
     /*@PatchMapping("{id}")

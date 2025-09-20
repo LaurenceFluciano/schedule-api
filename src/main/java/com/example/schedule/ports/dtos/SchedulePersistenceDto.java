@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 public record SchedulePersistenceDto(
     String id,
-    String client_id,
+    String clientId,
     LocalDateTime scheduleDateTimeStart,
     LocalDateTime scheduleDateTimeEnd,
     String service

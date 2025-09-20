@@ -18,7 +18,7 @@ public class FakeRepositorySchedule implements IRepositorySchedule{
         String id = UUID.randomUUID().toString();
         this.schedules.add(new SchedulePersistenceDto(
                 id, 
-                schedule.client_id(), 
+                schedule.clientId(), 
                 schedule.scheduleDateTimeStart(),
                 schedule.scheduleDateTimeEnd(),
                 schedule.service()
