@@ -1,4 +1,4 @@
-package com.example.schedule.repository.fake;
+package com.example.schedule.adapters.repository.fake;
 
 import java.util.ArrayList;
 import java.util.UUID;

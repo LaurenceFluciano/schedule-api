@@ -1,10 +1,10 @@
-package com.example.schedule.controller;
+package com.example.schedule.app.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.schedule.dtos.schedule.ScheduleGetDto;
-import com.example.schedule.dtos.schedule.ScheduleRegisterDto;
-import com.example.schedule.services.ScheduleService;
+import com.example.schedule.app.dtos.schedule.ScheduleGetDto;
+import com.example.schedule.app.dtos.schedule.ScheduleRegisterDto;
+import com.example.schedule.app.services.ScheduleService;
 
 import java.util.List;
 

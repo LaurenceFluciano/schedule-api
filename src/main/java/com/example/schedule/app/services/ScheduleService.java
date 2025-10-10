@@ -1,12 +1,12 @@
-package com.example.schedule.services;
+package com.example.schedule.app.services;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.example.schedule.dtos.schedule.ScheduleGetDto;
-import com.example.schedule.dtos.schedule.ScheduleRegisterDto;
+import com.example.schedule.app.dtos.schedule.ScheduleGetDto;
+import com.example.schedule.app.dtos.schedule.ScheduleRegisterDto;
 import com.example.schedule.ports.dtos.ClientPersistenceDto;
 import com.example.schedule.ports.dtos.SchedulePersistenceDto;
 import com.example.schedule.ports.repositories.IRepositoryClient;

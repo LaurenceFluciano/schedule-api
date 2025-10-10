@@ -1,4 +1,4 @@
-package com.example.schedule.dtos.schedule;
+package com.example.schedule.app.dtos.schedule;
 import java.time.LocalDateTime;
 import com.fasterxml.jackson.annotation.JsonInclude;
 

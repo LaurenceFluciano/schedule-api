@@ -1,8 +1,9 @@
-package com.example.schedule.repository.fake;
+package com.example.schedule.adapters.repository.fake;
 
 import java.util.ArrayList;
 import java.util.UUID;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import com.example.schedule.ports.dtos.ClientPersistenceDto;
@@ -10,6 +11,7 @@ import com.example.schedule.ports.repositories.IRepositoryClient;
 
 
 @Repository
+@Profile("test")
 public class FakeRepositoryClient implements IRepositoryClient {
     private ArrayList<ClientPersistenceDto> clients = new ArrayList<ClientPersistenceDto>();
 

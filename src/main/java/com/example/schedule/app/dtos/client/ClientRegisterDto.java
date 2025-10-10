@@ -1,4 +1,4 @@
-package com.example.schedule.dtos.client;
+package com.example.schedule.app.dtos.client;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
