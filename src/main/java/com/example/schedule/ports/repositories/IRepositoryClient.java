@@ -2,7 +2,7 @@ package com.example.schedule.ports.repositories;
 
 import java.util.List;
 
-import com.example.schedule.ports.dtos.ClientPersistenceDto;
+import com.example.schedule.adapters.dtos.ClientPersistenceDto;
 
 public interface IRepositoryClient {
     String create(ClientPersistenceDto client);

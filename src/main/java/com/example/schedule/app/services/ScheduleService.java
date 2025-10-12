@@ -2,61 +2,47 @@ package com.example.schedule.app.services;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.example.schedule.adapters.dtos.ClientPersistenceDto;
+import com.example.schedule.adapters.dtos.SchedulePersistenceDto;
 import com.example.schedule.app.dtos.schedule.ScheduleGetDto;
 import com.example.schedule.app.dtos.schedule.ScheduleRegisterDto;
-import com.example.schedule.ports.dtos.ClientPersistenceDto;
-import com.example.schedule.ports.dtos.SchedulePersistenceDto;
 import com.example.schedule.ports.repositories.IRepositoryClient;
 import com.example.schedule.ports.repositories.IRepositorySchedule;
 
 @Service
 public class ScheduleService {
-    private IRepositorySchedule repoScheudle;
+    private IRepositorySchedule repoSchedule;
     private IRepositoryClient repoClient;
 
 
-    public ScheduleService(IRepositorySchedule repoScheudle, IRepositoryClient repoClient)
+    public ScheduleService(IRepositorySchedule repoSchedule, IRepositoryClient repoClient)
     {
-        this.repoScheudle = repoScheudle;
+        this.repoSchedule = repoSchedule;
         this.repoClient = repoClient;
     }
 
-    public String create(ScheduleRegisterDto dto)
+    public String create(ScheduleRegisterDto dto) throws Exception
     {
-        return this.repoScheudle.create(new SchedulePersistenceDto(
-            null,
-            dto.clientId(),
-            dto.scheduleDateTimeStart(),
+        ClientPersistenceDto client = this.repoClient.findById(dto.clientId());
+        if (client == null) {
+            throw new Exception("User not found");
+        }
+        String id = this.repoSchedule.create(new SchedulePersistenceDto(
+            null, 
+            client.id(),
+            client.name(), 
+            dto.scheduleDateTimeStart(), 
             dto.scheduleDateTimeEnd(),
-            dto.service())
-        );
+            dto.service()
+        ));
+        return id;
     }
 
-    public List<ScheduleGetDto> showAll()
-    {
-        List<SchedulePersistenceDto> schedules = this.repoScheudle.find();
-        List<ScheduleGetDto> result = new ArrayList<ScheduleGetDto>();
-
-        // CAUTION N+1 problem
-        for (SchedulePersistenceDto schedule : schedules)
-        {
-            ClientPersistenceDto client = this.repoClient.findById(schedule.clientId());
-            if (client == null) continue;
-            result.add(new ScheduleGetDto(
-                schedule.id(),
-                client.name(),
-                client.email(),
-                client.phone(),
-                schedule.scheduleDateTimeStart(),
-                schedule.scheduleDateTimeEnd(),
-                schedule.service()
-            ));
-
-        }
-
-        return result;
+    public List<ScheduleGetDto> showAll() {
+        return this.repoSchedule.findAllSchedulesWithClient();
     }
 }

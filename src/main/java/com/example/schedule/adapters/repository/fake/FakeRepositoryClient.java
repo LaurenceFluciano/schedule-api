@@ -6,7 +6,7 @@ import java.util.UUID;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
-import com.example.schedule.ports.dtos.ClientPersistenceDto;
+import com.example.schedule.adapters.dtos.ClientPersistenceDto;
 import com.example.schedule.ports.repositories.IRepositoryClient;
 
 

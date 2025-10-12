@@ -5,9 +5,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.schedule.adapters.dtos.ClientPersistenceDto;
 import com.example.schedule.app.dtos.client.ClientGetDto;
 import com.example.schedule.app.dtos.client.ClientRegisterDto;
-import com.example.schedule.ports.dtos.ClientPersistenceDto;
 import com.example.schedule.ports.repositories.IRepositoryClient;
 
 @Service

@@ -5,7 +5,7 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Repository;
 
-import com.example.schedule.ports.dtos.SchedulePersistenceDto;
+import com.example.schedule.adapters.dtos.SchedulePersistenceDto;
 import com.example.schedule.ports.repositories.IRepositorySchedule;
 
 @Repository
@@ -18,7 +18,8 @@ public class FakeRepositorySchedule implements IRepositorySchedule{
         String id = UUID.randomUUID().toString();
         this.schedules.add(new SchedulePersistenceDto(
                 id, 
-                schedule.clientId(), 
+                schedule.clientId(),
+                schedule.clientName(), 
                 schedule.scheduleDateTimeStart(),
                 schedule.scheduleDateTimeEnd(),
                 schedule.service()

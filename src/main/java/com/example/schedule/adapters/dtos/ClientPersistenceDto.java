@@ -1,4 +1,4 @@
-package com.example.schedule.ports.dtos;
+package com.example.schedule.adapters.dtos;
 
 import com.example.schedule.adapters.model.Client;
 
