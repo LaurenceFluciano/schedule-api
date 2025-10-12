@@ -10,6 +10,7 @@ import com.example.schedule.adapters.dtos.ClientPersistenceDto;
 import com.example.schedule.adapters.dtos.SchedulePersistenceDto;
 import com.example.schedule.app.dtos.schedule.ScheduleGetDto;
 import com.example.schedule.app.dtos.schedule.ScheduleRegisterDto;
+import com.example.schedule.app.services.errors.ClientNotFoundException;
 import com.example.schedule.ports.repositories.IRepositoryClient;
 import com.example.schedule.ports.repositories.IRepositorySchedule;
 
@@ -29,7 +30,7 @@ public class ScheduleService {
     {
         ClientPersistenceDto client = this.repoClient.findById(dto.clientId());
         if (client == null) {
-            throw new Exception("User not found");
+            throw new ClientNotFoundException("User not found");
         }
         String id = this.repoSchedule.create(new SchedulePersistenceDto(
             null, 

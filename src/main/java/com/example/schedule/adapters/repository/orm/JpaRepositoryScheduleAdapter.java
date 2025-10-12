@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 import com.example.schedule.adapters.dtos.SchedulePersistenceDto;
 import com.example.schedule.adapters.model.Client;
 import com.example.schedule.adapters.model.Schedule;
+import com.example.schedule.app.dtos.schedule.ScheduleGetDto;
 import com.example.schedule.ports.repositories.IRepositorySchedule;
 
 
@@ -59,5 +60,10 @@ public class JpaRepositoryScheduleAdapter implements  IRepositorySchedule {
         if (scheduleModelOptional.isEmpty()) return null;
         Schedule scheduleModel = scheduleModelOptional.get();
         return SchedulePersistenceDto.fromSchedule(scheduleModel);
-    }    
+    }  
+
+    @Override
+    public List<ScheduleGetDto> findAllSchedulesWithClient() {
+        return jpaRepository.findAllSchedulesWithClient();
+    }
 }

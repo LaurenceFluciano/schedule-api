@@ -1,11 +1,13 @@
 package com.example.schedule.adapters.repository.fake;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Repository;
 
 import com.example.schedule.adapters.dtos.SchedulePersistenceDto;
+import com.example.schedule.app.dtos.schedule.ScheduleGetDto;
 import com.example.schedule.ports.repositories.IRepositorySchedule;
 
 @Repository
@@ -41,5 +43,11 @@ public class FakeRepositorySchedule implements IRepositorySchedule{
             }
         }
         return null;
+    }
+
+    @Override
+    public List<ScheduleGetDto> findAllSchedulesWithClient() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findAllSchedulesWithClient'");
     }
 }
