@@ -10,7 +10,7 @@ import com.example.schedule.app.dtos.schedule.ScheduleGetDto;
 
 public interface JpaRepositorySchedule extends CrudRepository<Schedule, Long> {
     @Query("""
-    SELECT new com.example.schedule.adapters.dtos.ScheduleGetDto(
+    SELECT new com.example.schedule.app.dtos.schedule.ScheduleGetDto(
             s.id,
             c.name,
             c.email,

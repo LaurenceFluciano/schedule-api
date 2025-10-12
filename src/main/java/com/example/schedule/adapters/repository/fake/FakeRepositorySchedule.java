@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import com.example.schedule.adapters.dtos.SchedulePersistenceDto;
@@ -11,6 +12,7 @@ import com.example.schedule.app.dtos.schedule.ScheduleGetDto;
 import com.example.schedule.ports.repositories.IRepositorySchedule;
 
 @Repository
+@Profile("test")
 public class FakeRepositorySchedule implements IRepositorySchedule{
     private ArrayList<SchedulePersistenceDto> schedules = new ArrayList<SchedulePersistenceDto>();
 
